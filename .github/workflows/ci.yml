@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: test
+          POSTGRES_PASSWORD: test
+          POSTGRES_DB: financas
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    env:
+      FINANCAS_DB_HOST: localhost
+      FINANCAS_DB_PORT: "5432"
+      FINANCAS_DB_NAME: financas
+      FINANCAS_DB_USER: test
+      FINANCAS_DB_PASSWORD: test
+      FINANCAS_SCHEMA: financas
+      FINANCAS_SCHEMA_TEST: financas_test
+      FINANCAS_JWT_SECRET: ci-test-secret-0123456789abcdef0123456789ab
+      FINANCAS_JWT_EXPIRE_SECONDS: "1800"
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Instalar libpq (build do psycopg2)
+        run: sudo apt-get update && sudo apt-get install -y libpq-dev
+      - name: Instalar dependências
+        run: pip install -r requirements.txt
+      - name: Testes (regras + API, 69 casos)
+        run: python -m pytest testes -q

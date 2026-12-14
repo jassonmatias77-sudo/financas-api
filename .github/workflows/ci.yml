@@ -44,6 +44,6 @@ jobs:
       - name: Instalar libpq (build do psycopg2)
         run: sudo apt-get update && sudo apt-get install -y libpq-dev
       - name: Instalar dependências
-        run: pip install -r requirements.txt
+        run: pip install -r requirements.txt httpx2
       - name: Testes (regras + API, 69 casos)
         run: python -m pytest testes -q

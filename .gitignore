@@ -1,0 +1,10 @@
+# Credenciais NUNCA comitadas
+config_local.py
+.env
+
+# artefatos de teste/runtime
+.pytest_tmp/
+__pycache__/
+*.pyc
+.pytest_cache/
+.log

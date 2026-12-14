@@ -1,0 +1,27 @@
+{
+  "gerado_em": "2026-12-03T17:38:35",
+  "schema": "financas",
+  "tabelas": [
+    "categorias",
+    "contas",
+    "lancamentos",
+    "metas",
+    "usuarios"
+  ],
+  "contas": 4,
+  "categorias": 4,
+  "lancamentos": 13,
+  "metas": 1,
+  "usuarios": 1,
+  "testes": 69,
+  "relatorio_fecha": true,
+  "relatorio": {
+    "mes": "2026-12-01",
+    "receitas": 7200.0,
+    "despesas": 1526.0,
+    "resultado_mes": 5674.0,
+    "delta_saldo_contas": 5674.0,
+    "motivo": "ok",
+    "divergencias": []
+  }
+}
